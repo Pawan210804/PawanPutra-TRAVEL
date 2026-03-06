@@ -30,6 +30,30 @@
       "description": "Scenic travel destination",
       "imageUrl": "https://picsum.photos/seed/dest1/400/300",
       "imageHint": "scenic landscape"
+    },
+    {
+      "id": "owner-photo",
+      "description": "Professional photo of the owner",
+      "imageUrl": "https://picsum.photos/seed/owner/600/800",
+      "imageHint": "professional man"
+    },
+    {
+      "id": "gallery-1",
+      "description": "Close up of luxury car interior",
+      "imageUrl": "https://picsum.photos/seed/gal1/800/600",
+      "imageHint": "car interior"
+    },
+    {
+      "id": "gallery-2",
+      "description": "Fleet of cars parked in line",
+      "imageUrl": "https://picsum.photos/seed/gal2/800/600",
+      "imageHint": "car fleet"
+    },
+    {
+      "id": "gallery-3",
+      "description": "Driver helping passenger with luggage",
+      "imageUrl": "https://picsum.photos/seed/gal3/800/600",
+      "imageHint": "car service"
     }
   ]
 }

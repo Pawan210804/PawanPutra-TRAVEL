@@ -3,6 +3,7 @@ import { Navbar } from "@/components/navbar";
 import { BookingSystem } from "@/components/booking-system";
 import { AITravelPlanner } from "@/components/ai-travel-planner";
 import { InquiryForm } from "@/components/inquiry-form";
+import { Gallery } from "@/components/gallery";
 import { ShieldCheck, Clock, Award, Star } from "lucide-react";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -69,6 +70,9 @@ export default function Home() {
 
       {/* Booking System Section */}
       <BookingSystem />
+
+      {/* Gallery Section */}
+      <Gallery />
 
       {/* AI Travel Planner Section */}
       <AITravelPlanner />

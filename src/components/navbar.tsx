@@ -17,9 +17,10 @@ export function Navbar() {
         </span>
       </div>
       
-      <div className="hidden md:flex items-center gap-8 font-body font-medium">
+      <div className="hidden lg:flex items-center gap-8 font-body font-medium">
         <Link href="#home" className="hover:text-primary transition-colors">Home</Link>
         <Link href="#booking" className="hover:text-primary transition-colors">Book Now</Link>
+        <Link href="#gallery" className="hover:text-primary transition-colors">Gallery</Link>
         <Link href="#fleet" className="hover:text-primary transition-colors">Our Fleet</Link>
         <Link href="#ai-travel" className="hover:text-primary transition-colors">Travel Planner</Link>
       </div>
