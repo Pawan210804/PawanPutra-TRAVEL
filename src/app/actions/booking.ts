@@ -1,0 +1,65 @@
+
+'use server';
+
+/**
+ * @fileOverview Server action to handle cab booking inquiries.
+ * This is where you would integrate an email service like Resend, SendGrid, or Mailgun.
+ */
+
+export async function submitBookingInquiry(formData: {
+  tripDetails: {
+    type: string;
+    pickup: string;
+    drop: string;
+    date: string;
+    time: string;
+    vehicle: string;
+    estimatedFare: number;
+  };
+  customerDetails: {
+    name: string;
+    phone: string;
+    email: string;
+  };
+}) {
+  // LOGGING FOR DEBUGGING
+  console.log('--- NEW BOOKING INQUIRY ---');
+  console.log('Customer:', formData.customerDetails);
+  console.log('Trip:', formData.tripDetails);
+  console.log('---------------------------');
+
+  /**
+   * INTEGRATION TIP:
+   * To actually send an email, you can use the 'resend' package.
+   * 1. Install it: npm install resend
+   * 2. Use the following code:
+   * 
+   * import { Resend } from 'resend';
+   * const resend = new Resend(process.env.RESEND_API_KEY);
+   * 
+   * await resend.emails.send({
+   *   from: 'Booking System <onboarding@resend.dev>',
+   *   to: 'YOUR_OWNER_EMAIL@example.com', // <-- YOUR EMAIL HERE
+   *   subject: `New Booking Request from ${formData.customerDetails.name}`,
+   *   html: `
+   *     <h1>New Booking Inquiry</h1>
+   *     <h3>Customer Details</h3>
+   *     <p><strong>Name:</strong> ${formData.customerDetails.name}</p>
+   *     <p><strong>Phone:</strong> ${formData.customerDetails.phone}</p>
+   *     <p><strong>Email:</strong> ${formData.customerDetails.email}</p>
+   *     <hr />
+   *     <h3>Trip Details</h3>
+   *     <p><strong>Trip Type:</strong> ${formData.tripDetails.type}</p>
+   *     <p><strong>Pickup:</strong> ${formData.tripDetails.pickup}</p>
+   *     <p><strong>Destination:</strong> ${formData.tripDetails.drop}</p>
+   *     <p><strong>Date:</strong> ${formData.tripDetails.date}</p>
+   *     <p><strong>Time:</strong> ${formData.tripDetails.time}</p>
+   *     <p><strong>Vehicle:</strong> ${formData.tripDetails.vehicle}</p>
+   *     <p><strong>Estimated Fare:</strong> ₹${formData.tripDetails.estimatedFare}</p>
+   *   `
+   * });
+   */
+
+  // For this prototype, we return success to simulate the process
+  return { success: true, message: 'Inquiry submitted successfully' };
+}
