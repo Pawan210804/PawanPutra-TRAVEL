@@ -2,7 +2,7 @@
 "use client";
 
 import Image from "next/image";
-import { Users, Briefcase, Zap } from "lucide-react";
+import { Users, Briefcase, Zap, Car } from "lucide-react";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -24,13 +24,19 @@ export function VehicleCard({ id, name, type, seats, luggage, pricePerKm, imageU
   return (
     <Card className={`glass-card overflow-hidden transition-all duration-300 ${selected ? 'ring-2 ring-primary border-primary/50 scale-[1.02]' : ''}`}>
       <div className="relative h-48 w-full">
-        <Image 
-          src={imageUrl} 
-          alt={name} 
-          fill 
-          className="object-cover"
-          data-ai-hint={imageHint}
-        />
+        {imageUrl ? (
+          <Image 
+            src={imageUrl} 
+            alt={name} 
+            fill 
+            className="object-cover"
+            data-ai-hint={imageHint}
+          />
+        ) : (
+          <div className="w-full h-full bg-muted flex items-center justify-center">
+            <Car className="text-muted-foreground opacity-20" size={48} />
+          </div>
+        )}
         <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground font-semibold">
           ₹{pricePerKm}/km
         </Badge>

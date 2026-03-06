@@ -20,14 +20,16 @@ export default function Home() {
       {/* Hero Section */}
       <section id="home" className="relative h-[90vh] flex items-center justify-center pt-20 overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <Image 
-            src={heroImage?.imageUrl || ""} 
-            alt="City night" 
-            fill 
-            className="object-cover opacity-30 scale-105"
-            priority
-            data-ai-hint="city night background"
-          />
+          {heroImage?.imageUrl && (
+            <Image 
+              src={heroImage.imageUrl} 
+              alt="City night" 
+              fill 
+              className="object-cover opacity-30 scale-105"
+              priority
+              data-ai-hint="city night background"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
         </div>
 

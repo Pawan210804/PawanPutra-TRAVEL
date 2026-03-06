@@ -4,7 +4,7 @@
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Badge } from "@/components/ui/badge";
-import { Camera, User, Car, ChevronLeft, ChevronRight } from "lucide-react";
+import { Camera, User, Car } from "lucide-react";
 import {
   Carousel,
   CarouselContent,
@@ -32,13 +32,15 @@ export function Gallery() {
           {/* Owner Spotlight */}
           <div className="lg:col-span-5 space-y-6">
             <div className="relative aspect-[3/4] rounded-2xl overflow-hidden glass border-primary/20 group">
-              <Image 
-                src={ownerImage?.imageUrl || ""} 
-                alt="Owner of Aaradhya Cabs" 
-                fill 
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-                data-ai-hint="professional man portrait"
-              />
+              {ownerImage?.imageUrl && (
+                <Image 
+                  src={ownerImage.imageUrl} 
+                  alt="Owner of Aaradhya Cabs" 
+                  fill 
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  data-ai-hint="professional man portrait"
+                />
+              )}
               <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent opacity-60" />
               <div className="absolute bottom-6 left-6 right-6 p-6 glass rounded-xl border-white/10">
                 <div className="flex items-center gap-2 text-primary mb-2">
@@ -60,13 +62,15 @@ export function Gallery() {
                 {galleryImages.map((img, idx) => (
                   <CarouselItem key={idx} className="md:basis-full lg:basis-full">
                     <div className="relative aspect-[16/10] rounded-xl overflow-hidden glass border-white/5 group/img">
-                      <Image 
-                        src={img.imageUrl} 
-                        alt={img.description} 
-                        fill 
-                        className="object-cover transition-transform duration-500 group-hover/img:scale-110"
-                        data-ai-hint={img.imageHint}
-                      />
+                      {img.imageUrl && (
+                        <Image 
+                          src={img.imageUrl} 
+                          alt={img.description} 
+                          fill 
+                          className="object-cover transition-transform duration-500 group-hover/img:scale-110"
+                          data-ai-hint={img.imageHint}
+                        />
+                      )}
                       <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                         <div className="bg-background/80 p-3 rounded-full">
                           <Camera className="text-primary" size={24} />
