@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
-import { MapPin, Calendar, Clock, ArrowRightLeft, Plane, Map, CheckCircle2, User, Phone, Mail, Loader2, Calculator } from "lucide-react";
+import { MapPin, Calendar, Clock, ArrowRightLeft, Plane, Map, CheckCircle2, User, Phone, Mail, Loader2, Calculator, Info } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { submitBookingInquiry } from "@/app/actions/booking";
 import { useToast } from "@/hooks/use-toast";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 const FLEET = [
   {
@@ -67,10 +68,23 @@ export function BookingSystem() {
 
     setIsEstimating(true);
     
-    // Simulate API call for distance calculation
+    // Simulate distance calculation
     setTimeout(() => {
-      // Mock distance between 50 and 450km for prototype purposes
-      const mockDistance = Math.floor(Math.random() * 400) + 50;
+      let mockDistance = 0;
+      const p = pickup.toLowerCase();
+      const d = drop.toLowerCase();
+
+      // Simple logic for common local pairs (like Delhi-Rohini)
+      if ((p.includes("delhi") && d.includes("rohini")) || (p.includes("rohini") && d.includes("delhi"))) {
+        mockDistance = 25; // More realistic for Delhi-Rohini
+      } else if (tripType === 'local') {
+        mockDistance = Math.floor(Math.random() * 40) + 10; // Shorter distance for local
+      } else if (tripType === 'airport-transfer') {
+        mockDistance = Math.floor(Math.random() * 30) + 20; // Moderate for airport
+      } else {
+        mockDistance = Math.floor(Math.random() * 300) + 50; // Larger for one-way/round-trip
+      }
+
       setDistance(mockDistance);
       setIsEstimated(true);
       setIsEstimating(false);
@@ -79,24 +93,41 @@ export function BookingSystem() {
         title: "Distance Calculated",
         description: `Estimated distance: ${mockDistance} km.`,
       });
-    }, 1500);
+    }, 1200);
   };
 
-  const estimatedFare = useMemo(() => {
-    if (!vehicle || !distance) return 0;
+  const calculationDetails = useMemo(() => {
+    if (!vehicle || !distance) return null;
     
-    let total = distance * vehicle.pricePerKm;
-    
-    // Apply multipliers based on trip type
+    const baseFare = distance * vehicle.pricePerKm;
+    let total = baseFare;
+    let adjustment = 0;
+    let message = "";
+
     if (tripType === 'round-trip') {
-      total = total * 1.8; // Discount for round trip vs 2 one-ways
+      total = baseFare * 1.8;
+      adjustment = total - baseFare;
+      message = "Round trip discount applied (1.8x base)";
     } else if (tripType === 'airport-transfer') {
-      total = Math.max(total, 800); // Minimum fare for airport transfers
+      if (baseFare < 800) {
+        total = 800;
+        adjustment = 800 - baseFare;
+        message = "Min. airport transfer fare applied";
+      }
     } else if (tripType === 'local') {
-      total = Math.max(total, 2000); // Minimum daily local rate
+      if (baseFare < 1500) {
+        total = 1500;
+        adjustment = 1500 - baseFare;
+        message = "Min. local city daily rate applied";
+      }
     }
 
-    return Math.round(total);
+    return {
+      base: baseFare,
+      total: Math.round(total),
+      adjustment: Math.round(adjustment),
+      message
+    };
   }, [tripType, vehicle, distance]);
 
   const handleFinalSubmit = async () => {
@@ -115,11 +146,11 @@ export function BookingSystem() {
         tripDetails: {
           type: tripType,
           pickup,
-          drop,
+          drop: drop,
           date: date ? format(date, "PPP") : "N/A",
           time,
           vehicle: vehicle?.name || "Standard",
-          estimatedFare,
+          estimatedFare: calculationDetails?.total || 0,
         },
         customerDetails: {
           name: customerName,
@@ -150,7 +181,7 @@ export function BookingSystem() {
     <section id="booking" className="py-24 px-6 max-w-7xl mx-auto">
       <div className="text-center mb-16 space-y-4">
         <h2 className="font-headline text-4xl md:text-5xl font-bold">Fast & Easy <span className="text-primary">Booking</span></h2>
-        <p className="text-muted-foreground max-w-2xl mx-auto font-body">Get transparent pricing based on actual distance.</p>
+        <p className="text-muted-foreground max-w-2xl mx-auto font-body">Get transparent pricing based on actual distance and vehicle class.</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
@@ -179,7 +210,7 @@ export function BookingSystem() {
                       <Label className="text-xs font-bold uppercase tracking-wider text-primary">Pickup Location</Label>
                       <div className="relative">
                         <MapPin className="absolute left-3 top-3 text-muted-foreground" size={18} />
-                        <Input placeholder="Enter pickup city" className="pl-10 h-12 glass border-white/10" value={pickup} onChange={(e) => { setPickup(e.target.value); setIsEstimated(false); }} />
+                        <Input placeholder="Enter pickup city/point" className="pl-10 h-12 glass border-white/10" value={pickup} onChange={(e) => { setPickup(e.target.value); setIsEstimated(false); }} />
                       </div>
                     </div>
 
@@ -216,7 +247,7 @@ export function BookingSystem() {
 
                     <div className="md:col-span-2 space-y-2">
                       <Label className="text-xs font-bold uppercase tracking-wider text-primary">Vehicle Preference</Label>
-                      <Select value={selectedVehicle} onValueChange={setSelectedVehicle}>
+                      <Select value={selectedVehicle} onValueChange={(val) => { setSelectedVehicle(val); setIsEstimated(false); }}>
                         <SelectTrigger className="h-12 glass border-white/10">
                           <SelectValue placeholder="Select vehicle" />
                         </SelectTrigger>
@@ -236,7 +267,7 @@ export function BookingSystem() {
                       onClick={handleCalculateFare}
                     >
                       {isEstimating ? <Loader2 className="animate-spin" /> : <Calculator size={20} />}
-                      {isEstimating ? "Calculating Distance..." : "Calculate Fare"}
+                      {isEstimating ? "Estimating..." : "Calculate Fare"}
                     </Button>
                   </div>
                 </CardContent>
@@ -309,32 +340,38 @@ export function BookingSystem() {
 
         <div className="space-y-8">
           <Card className="glass border-primary/20 sticky top-32 overflow-hidden">
-            <div className="bg-primary/10 py-6 px-8 border-b border-primary/20">
-              <h3 className="font-headline text-2xl font-bold">Booking <span className="text-primary">Summary</span></h3>
+            <div className="bg-primary/10 py-6 px-8 border-b border-primary/20 flex justify-between items-center">
+              <h3 className="font-headline text-2xl font-bold">Trip <span className="text-primary">Summary</span></h3>
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Info className="text-muted-foreground cursor-help" size={18} />
+                  </TooltipTrigger>
+                  <TooltipContent className="max-w-xs glass">
+                    <p className="text-xs">Final fare includes fuel, driver allowance, and basic insurance. Tolls and parking taxes are extra.</p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
             </div>
             <CardContent className="p-8 space-y-6">
               {!isEstimated ? (
                 <div className="text-center py-12 text-muted-foreground italic flex flex-col items-center gap-4">
                   <MapPin size={32} className="opacity-20" />
-                  <span>Enter locations and click calculate to see your customized fare...</span>
+                  <span>Enter locations and vehicle to see your customized fare breakdown...</span>
                 </div>
               ) : (
                 <>
                   <div className="space-y-4">
                     <div className="flex justify-between items-center text-sm">
-                      <span className="text-muted-foreground">Trip Type</span>
-                      <span className="font-bold uppercase">{tripType.replace('-', ' ')}</span>
-                    </div>
-                    <div className="flex justify-between items-center text-sm">
                       <span className="text-muted-foreground">Vehicle</span>
                       <span className="font-bold">{vehicle?.name}</span>
                     </div>
                     <div className="flex justify-between items-center text-sm">
-                      <span className="text-muted-foreground">Distance</span>
+                      <span className="text-muted-foreground">Estimated Distance</span>
                       <span className="font-bold text-primary">{distance} KM</span>
                     </div>
                     <div className="flex justify-between items-center text-sm">
-                      <span className="text-muted-foreground">Rate</span>
+                      <span className="text-muted-foreground">Base Rate</span>
                       <span className="font-bold">₹{vehicle?.pricePerKm}/km</span>
                     </div>
                     <div className="flex justify-between items-center text-sm">
@@ -342,11 +379,26 @@ export function BookingSystem() {
                       <span className="font-bold">{date ? format(date, "dd MMM") : ''} at {time}</span>
                     </div>
                   </div>
+                  
                   <hr className="border-white/10" />
-                  <div className="space-y-2 text-center">
+
+                  <div className="space-y-2">
+                    <div className="flex justify-between text-xs text-muted-foreground">
+                      <span>Base Calculation ({distance} x {vehicle?.pricePerKm})</span>
+                      <span>₹{calculationDetails?.base}</span>
+                    </div>
+                    {calculationDetails?.adjustment !== 0 && (
+                      <div className="flex justify-between text-xs text-primary font-medium">
+                        <span>{calculationDetails?.message}</span>
+                        <span>+ ₹{calculationDetails?.adjustment}</span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="space-y-2 text-center pt-4">
                     <span className="text-muted-foreground block text-sm">Estimated Total</span>
-                    <span className="text-4xl font-bold text-primary">₹{estimatedFare}</span>
-                    <p className="text-[10px] text-muted-foreground italic">Excl. tolls & parking taxes</p>
+                    <span className="text-4xl font-bold text-primary">₹{calculationDetails?.total}</span>
+                    <p className="text-[10px] text-muted-foreground italic">Excl. tolls & state taxes</p>
                   </div>
                   {step === 1 && (
                     <Button className="w-full rounded-full py-6 text-lg font-bold" onClick={() => setStep(2)}>
