@@ -26,10 +26,10 @@ export function Navbar() {
       </div>
 
       <div className="flex items-center gap-4">
-        <Link href="tel:+1234567890">
+        <Link href="tel:+919650473759">
           <Button variant="outline" className="hidden sm:flex gap-2 rounded-full border-primary/50 hover:bg-primary/10">
             <Phone size={16} />
-            +91 98765 43210
+            +91 96504 73759
           </Button>
         </Link>
         <Button className="rounded-full px-6 font-semibold">

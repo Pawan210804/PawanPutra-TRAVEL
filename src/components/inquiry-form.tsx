@@ -42,7 +42,7 @@ export function InquiryForm() {
               </div>
               <div>
                 <h4 className="font-bold text-sm">Call Us Anytime</h4>
-                <p className="text-xs text-muted-foreground">+91 98765 43210</p>
+                <p className="text-xs text-muted-foreground">+91 96504 73759</p>
               </div>
             </div>
             <div className="flex gap-4 p-4 glass-card">
@@ -51,7 +51,7 @@ export function InquiryForm() {
               </div>
               <div>
                 <h4 className="font-bold text-sm">Email Support</h4>
-                <p className="text-xs text-muted-foreground">booking@aaradhyacabs.com</p>
+                <p className="text-xs text-muted-foreground">pawanrai210804@gmail.com</p>
               </div>
             </div>
             <div className="flex gap-4 p-4 glass-card sm:col-span-2">
@@ -76,7 +76,7 @@ export function InquiryForm() {
                 </div>
                 <div className="space-y-2">
                   <Label>Phone Number</Label>
-                  <Input placeholder="+91 12345 67890" className="h-12 glass" required />
+                  <Input placeholder="+91 96504 73759" className="h-12 glass" required />
                 </div>
               </div>
               <div className="space-y-2">

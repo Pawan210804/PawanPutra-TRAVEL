@@ -39,7 +39,7 @@ export async function submitBookingInquiry(formData: {
    * 
    * await resend.emails.send({
    *   from: 'Booking System <onboarding@resend.dev>',
-   *   to: 'YOUR_OWNER_EMAIL@example.com', // <-- YOUR EMAIL HERE
+   *   to: 'pawanrai210804@gmail.com', // Updated recipient email
    *   subject: `New Booking Request from ${formData.customerDetails.name}`,
    *   html: `
    *     <h1>New Booking Inquiry</h1>
