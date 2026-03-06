@@ -1,0 +1,35 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "sedan",
+      "description": "Standard comfortable sedan for city travel",
+      "imageUrl": "https://picsum.photos/seed/cabcarsedan/600/400",
+      "imageHint": "silver sedan car"
+    },
+    {
+      "id": "suv",
+      "description": "Spacious SUV for family trips and luggage",
+      "imageUrl": "https://picsum.photos/seed/cabcarsuv/600/400",
+      "imageHint": "black suv car"
+    },
+    {
+      "id": "luxury",
+      "description": "Premium luxury vehicle for executive travel",
+      "imageUrl": "https://picsum.photos/seed/cabcarluxury/600/400",
+      "imageHint": "white luxury car"
+    },
+    {
+      "id": "hero-bg",
+      "description": "Elegant city night skyline for hero background",
+      "imageUrl": "https://picsum.photos/seed/cabcitynight/1920/1080",
+      "imageHint": "city night skyline"
+    },
+    {
+      "id": "destination-1",
+      "description": "Scenic travel destination",
+      "imageUrl": "https://picsum.photos/seed/dest1/400/300",
+      "imageHint": "scenic landscape"
+    }
+  ]
+}
