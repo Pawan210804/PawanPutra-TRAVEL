@@ -1,8 +1,8 @@
 
 "use client";
 
-import { useState, useMemo } from "react";
-import { MapPin, Calendar, Clock, ArrowRightLeft, Plane, Map, CheckCircle2, User, Phone, Mail, Loader2 } from "lucide-react";
+import { useState, useMemo, useEffect } from "react";
+import { MapPin, Calendar, Clock, ArrowRightLeft, Plane, Map, CheckCircle2, User, Phone, Mail, Loader2, Calculator } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -42,8 +42,10 @@ export function BookingSystem() {
   const [date, setDate] = useState<Date | undefined>(new Date());
   const [time, setTime] = useState("12:00");
   const [selectedVehicle, setSelectedVehicle] = useState(FLEET[0].id);
+  const [isEstimating, setIsEstimating] = useState(false);
   const [isEstimated, setIsEstimated] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [distance, setDistance] = useState(0);
   const [step, setStep] = useState(1); // 1: Details, 2: Customer Info, 3: Success
 
   // Customer state
@@ -53,12 +55,49 @@ export function BookingSystem() {
 
   const vehicle = FLEET.find(v => v.id === selectedVehicle);
 
+  const handleCalculateFare = () => {
+    if (!pickup || !drop) {
+      toast({
+        title: "Incomplete Details",
+        description: "Please enter both pickup and drop locations.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsEstimating(true);
+    
+    // Simulate API call for distance calculation
+    setTimeout(() => {
+      // Mock distance between 50 and 450km for prototype purposes
+      const mockDistance = Math.floor(Math.random() * 400) + 50;
+      setDistance(mockDistance);
+      setIsEstimated(true);
+      setIsEstimating(false);
+      
+      toast({
+        title: "Distance Calculated",
+        description: `Estimated distance: ${mockDistance} km.`,
+      });
+    }, 1500);
+  };
+
   const estimatedFare = useMemo(() => {
-    if (!vehicle) return 0;
-    const baseKm = tripType === 'round-trip' ? 150 : 50;
-    const factor = tripType === 'airport-transfer' ? 1.5 : 1;
-    return baseKm * vehicle.pricePerKm * factor;
-  }, [tripType, vehicle]);
+    if (!vehicle || !distance) return 0;
+    
+    let total = distance * vehicle.pricePerKm;
+    
+    // Apply multipliers based on trip type
+    if (tripType === 'round-trip') {
+      total = total * 1.8; // Discount for round trip vs 2 one-ways
+    } else if (tripType === 'airport-transfer') {
+      total = Math.max(total, 800); // Minimum fare for airport transfers
+    } else if (tripType === 'local') {
+      total = Math.max(total, 2000); // Minimum daily local rate
+    }
+
+    return Math.round(total);
+  }, [tripType, vehicle, distance]);
 
   const handleFinalSubmit = async () => {
     if (!customerName || !customerPhone || !customerEmail) {
@@ -111,13 +150,13 @@ export function BookingSystem() {
     <section id="booking" className="py-24 px-6 max-w-7xl mx-auto">
       <div className="text-center mb-16 space-y-4">
         <h2 className="font-headline text-4xl md:text-5xl font-bold">Fast & Easy <span className="text-primary">Booking</span></h2>
-        <p className="text-muted-foreground max-w-2xl mx-auto font-body">Get instant estimates and confirm your ride in seconds.</p>
+        <p className="text-muted-foreground max-w-2xl mx-auto font-body">Get transparent pricing based on actual distance.</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
         <div className="lg:col-span-2 space-y-8">
           {step === 1 ? (
-            <Tabs defaultValue="one-way" className="w-full" onValueChange={setTripType}>
+            <Tabs defaultValue="one-way" className="w-full" onValueChange={(val) => { setTripType(val); setIsEstimated(false); }}>
               <TabsList className="grid w-full grid-cols-4 glass h-auto p-1 mb-8">
                 <TabsTrigger value="one-way" className="flex items-center gap-2 py-3 rounded-md transition-all">
                   <MapPin size={16} /> One Way
@@ -140,7 +179,7 @@ export function BookingSystem() {
                       <Label className="text-xs font-bold uppercase tracking-wider text-primary">Pickup Location</Label>
                       <div className="relative">
                         <MapPin className="absolute left-3 top-3 text-muted-foreground" size={18} />
-                        <Input placeholder="Enter pickup city" className="pl-10 h-12 glass border-white/10" value={pickup} onChange={(e) => setPickup(e.target.value)} />
+                        <Input placeholder="Enter pickup city" className="pl-10 h-12 glass border-white/10" value={pickup} onChange={(e) => { setPickup(e.target.value); setIsEstimated(false); }} />
                       </div>
                     </div>
 
@@ -148,7 +187,7 @@ export function BookingSystem() {
                       <Label className="text-xs font-bold uppercase tracking-wider text-primary">Drop Location</Label>
                       <div className="relative">
                         <MapPin className="absolute left-3 top-3 text-muted-foreground" size={18} />
-                        <Input placeholder="Enter destination" className="pl-10 h-12 glass border-white/10" value={drop} onChange={(e) => setDrop(e.target.value)} />
+                        <Input placeholder="Enter destination" className="pl-10 h-12 glass border-white/10" value={drop} onChange={(e) => { setDrop(e.target.value); setIsEstimated(false); }} />
                       </div>
                     </div>
 
@@ -183,7 +222,7 @@ export function BookingSystem() {
                         </SelectTrigger>
                         <SelectContent className="glass">
                           {FLEET.map(v => (
-                            <SelectItem key={v.id} value={v.id}>{v.name}</SelectItem>
+                            <SelectItem key={v.id} value={v.id}>{v.name} (₹{v.pricePerKm}/km)</SelectItem>
                           ))}
                         </SelectContent>
                       </Select>
@@ -191,8 +230,13 @@ export function BookingSystem() {
                   </div>
 
                   <div className="mt-8 flex justify-end">
-                    <Button className="rounded-full px-10 py-6 text-lg font-bold" disabled={!pickup || !drop} onClick={() => setIsEstimated(true)}>
-                      Calculate Fare
+                    <Button 
+                      className="rounded-full px-10 py-6 text-lg font-bold gap-2" 
+                      disabled={!pickup || !drop || isEstimating} 
+                      onClick={handleCalculateFare}
+                    >
+                      {isEstimating ? <Loader2 className="animate-spin" /> : <Calculator size={20} />}
+                      {isEstimating ? "Calculating Distance..." : "Calculate Fare"}
                     </Button>
                   </div>
                 </CardContent>
@@ -219,7 +263,7 @@ export function BookingSystem() {
                     <Label className="text-xs font-bold uppercase tracking-wider text-primary">Phone Number</Label>
                     <div className="relative">
                       <Phone className="absolute left-3 top-3 text-muted-foreground" size={18} />
-                      <Input placeholder="+91 98765 43210" className="pl-10 h-12 glass border-white/10" value={customerPhone} onChange={(e) => setCustomerPhone(e.target.value)} />
+                      <Input placeholder="+91 96504 73759" className="pl-10 h-12 glass border-white/10" value={customerPhone} onChange={(e) => setCustomerPhone(e.target.value)} />
                     </div>
                   </div>
 
@@ -255,7 +299,7 @@ export function BookingSystem() {
                     Thank you, <strong>{customerName}</strong>. Your inquiry for a {vehicle?.name} from {pickup} to {drop} has been sent. We'll contact you at {customerPhone} within 30 minutes.
                   </p>
                 </div>
-                <Button variant="outline" onClick={() => { setStep(1); setIsEstimated(false); }} className="rounded-full border-primary/50">
+                <Button variant="outline" onClick={() => { setStep(1); setIsEstimated(false); setDistance(0); }} className="rounded-full border-primary/50">
                   Make Another Booking
                 </Button>
               </CardContent>
@@ -270,19 +314,28 @@ export function BookingSystem() {
             </div>
             <CardContent className="p-8 space-y-6">
               {!isEstimated ? (
-                <div className="text-center py-12 text-muted-foreground italic">
-                  Fill details to see your customized fare...
+                <div className="text-center py-12 text-muted-foreground italic flex flex-col items-center gap-4">
+                  <MapPin size={32} className="opacity-20" />
+                  <span>Enter locations and click calculate to see your customized fare...</span>
                 </div>
               ) : (
                 <>
                   <div className="space-y-4">
                     <div className="flex justify-between items-center text-sm">
-                      <span className="text-muted-foreground">Type</span>
+                      <span className="text-muted-foreground">Trip Type</span>
                       <span className="font-bold uppercase">{tripType.replace('-', ' ')}</span>
                     </div>
                     <div className="flex justify-between items-center text-sm">
                       <span className="text-muted-foreground">Vehicle</span>
                       <span className="font-bold">{vehicle?.name}</span>
+                    </div>
+                    <div className="flex justify-between items-center text-sm">
+                      <span className="text-muted-foreground">Distance</span>
+                      <span className="font-bold text-primary">{distance} KM</span>
+                    </div>
+                    <div className="flex justify-between items-center text-sm">
+                      <span className="text-muted-foreground">Rate</span>
+                      <span className="font-bold">₹{vehicle?.pricePerKm}/km</span>
                     </div>
                     <div className="flex justify-between items-center text-sm">
                       <span className="text-muted-foreground">Schedule</span>
@@ -293,7 +346,7 @@ export function BookingSystem() {
                   <div className="space-y-2 text-center">
                     <span className="text-muted-foreground block text-sm">Estimated Total</span>
                     <span className="text-4xl font-bold text-primary">₹{estimatedFare}</span>
-                    <p className="text-[10px] text-muted-foreground italic">Excl. tolls & taxes</p>
+                    <p className="text-[10px] text-muted-foreground italic">Excl. tolls & parking taxes</p>
                   </div>
                   {step === 1 && (
                     <Button className="w-full rounded-full py-6 text-lg font-bold" onClick={() => setStep(2)}>
