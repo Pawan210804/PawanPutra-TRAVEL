@@ -29,6 +29,8 @@ export function VehicleCard({ id, name, type, seats, luggage, pricePerKm, imageU
             src={imageUrl} 
             alt={name} 
             fill 
+            // ⚡ Bolt: Limits image size to 1/3 viewport on desktop, significantly decreasing LCP
+            sizes="(max-width: 768px) 100vw, 33vw"
             className="object-cover"
             data-ai-hint={imageHint}
           />
