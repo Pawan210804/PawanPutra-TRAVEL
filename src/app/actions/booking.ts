@@ -1,10 +1,29 @@
 
 'use server';
 
+import { z } from 'zod';
+
 /**
  * @fileOverview Server action to handle cab booking inquiries.
  * This is where you would integrate an email service like Resend, SendGrid, or Mailgun.
  */
+
+const BookingInquirySchema = z.object({
+  tripDetails: z.object({
+    type: z.string().max(50),
+    pickup: z.string().max(200),
+    drop: z.string().max(200),
+    date: z.string().max(50),
+    time: z.string().max(20),
+    vehicle: z.string().max(100),
+    estimatedFare: z.number().nonnegative(),
+  }),
+  customerDetails: z.object({
+    name: z.string().max(100),
+    phone: z.string().max(20),
+    email: z.string().email().max(150),
+  }),
+});
 
 export async function submitBookingInquiry(formData: {
   tripDetails: {
@@ -22,10 +41,20 @@ export async function submitBookingInquiry(formData: {
     email: string;
   };
 }) {
-  // LOGGING FOR DEBUGGING
+  // Validate input to prevent malicious payloads
+  const validatedData = BookingInquirySchema.safeParse(formData);
+  if (!validatedData.success) {
+    return { success: false, message: 'Invalid input data' };
+  }
+
+  // LOGGING FOR DEBUGGING - Masking PII to prevent sensitive data exposure in logs
   console.log('--- NEW BOOKING INQUIRY ---');
-  console.log('Customer:', formData.customerDetails);
-  console.log('Trip:', formData.tripDetails);
+  console.log('Customer:', {
+    name: '[REDACTED]',
+    phone: '[REDACTED]',
+    email: '[REDACTED]',
+  });
+  console.log('Trip:', validatedData.data.tripDetails);
   console.log('---------------------------');
 
   /**
