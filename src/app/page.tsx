@@ -1,14 +1,18 @@
-
 import { Navbar } from "@/components/navbar";
-import { BookingSystem } from "@/components/booking-system";
-import { AITravelPlanner } from "@/components/ai-travel-planner";
-import { InquiryForm } from "@/components/inquiry-form";
-import { Gallery } from "@/components/gallery";
-import { FleetShowcase } from "@/components/fleet-showcase";
 import { ShieldCheck, Clock, Award, Star } from "lucide-react";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Toaster } from "@/components/ui/toaster";
+import dynamic from "next/dynamic";
+
+// ⚡ Bolt Optimization: Lazy load heavy components below the fold
+// This reduces the initial JavaScript payload by code-splitting these sections.
+// Expected Impact: Faster initial page load (FCP/LCP) and lower Time to Interactive (TTI) since the browser only parses/executes this JS when needed.
+const FleetShowcase = dynamic(() => import("@/components/fleet-showcase").then(mod => mod.FleetShowcase));
+const BookingSystem = dynamic(() => import("@/components/booking-system").then(mod => mod.BookingSystem));
+const Gallery = dynamic(() => import("@/components/gallery").then(mod => mod.Gallery));
+const AITravelPlanner = dynamic(() => import("@/components/ai-travel-planner").then(mod => mod.AITravelPlanner));
+const InquiryForm = dynamic(() => import("@/components/inquiry-form").then(mod => mod.InquiryForm));
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find(img => img.id === "hero-bg");
