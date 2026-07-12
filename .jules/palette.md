@@ -1,0 +1,3 @@
+## 2026-07-12 - Explicit Form Control Associations
+**Learning:** React form elements using standard HTML tags (`<label>`, `<input>`, `<textarea>`) need explicit `htmlFor` and `id` attributes linked together to be fully accessible to screen readers, especially when custom UI components wrap them. Implicit wrapping doesn't always translate cleanly with these custom abstractions.
+**Action:** Always ensure any `<Label>` component has an `htmlFor` attribute that strictly matches the `id` of its corresponding input field.
