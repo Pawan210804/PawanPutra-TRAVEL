@@ -1,0 +1,3 @@
+## 2024-07-13 - Form Accessibility Learning
+**Learning:** Found that custom `Label` components (like Radix UI ones) sometimes lack programmatic association with their `Input` or `Textarea` counterparts if `htmlFor` and `id` are omitted. This breaks screen reader accessibility and prevents clicking the label to focus the field.
+**Action:** Always verify that every `<Label>` has an `htmlFor` matching the `id` of its form field, especially in custom or imported components that don't do this automatically.
