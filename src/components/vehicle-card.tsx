@@ -1,6 +1,7 @@
 
 "use client";
 
+import React from "react";
 import Image from "next/image";
 import { Users, Briefcase, Zap, Car } from "lucide-react";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -20,7 +21,7 @@ interface VehicleProps {
   onSelect: (id: string) => void;
 }
 
-export function VehicleCard({ id, name, type, seats, luggage, pricePerKm, imageUrl, imageHint, selected, onSelect }: VehicleProps) {
+export const VehicleCard = React.memo(function VehicleCard({ id, name, type, seats, luggage, pricePerKm, imageUrl, imageHint, selected, onSelect }: VehicleProps) {
   return (
     <Card className={`glass-card overflow-hidden transition-all duration-300 ${selected ? 'ring-2 ring-primary border-primary/50 scale-[1.02]' : ''}`}>
       <div className="relative h-48 w-full">
@@ -29,6 +30,7 @@ export function VehicleCard({ id, name, type, seats, luggage, pricePerKm, imageU
             src={imageUrl} 
             alt={name} 
             fill 
+            sizes="(max-width: 768px) 100vw, 33vw"
             className="object-cover"
             data-ai-hint={imageHint}
           />
@@ -74,4 +76,4 @@ export function VehicleCard({ id, name, type, seats, luggage, pricePerKm, imageU
       </CardFooter>
     </Card>
   );
-}
+});
