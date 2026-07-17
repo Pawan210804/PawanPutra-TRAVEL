@@ -29,6 +29,7 @@ export function VehicleCard({ id, name, type, seats, luggage, pricePerKm, imageU
             src={imageUrl} 
             alt={name} 
             fill 
+            sizes="(max-width: 768px) 100vw, 33vw" // ⚡ Bolt: Limits image download size in responsive grids
             className="object-cover"
             data-ai-hint={imageHint}
           />

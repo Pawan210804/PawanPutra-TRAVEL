@@ -1,0 +1,3 @@
+## 2024-03-20 - Missing sizes attribute on next/image with fill
+**Learning:** Found a performance anti-pattern in the codebase: Next.js `<Image fill />` components inside responsive grids were missing the `sizes` attribute. By default, Next.js downloads full-size (100vw) images for `fill` images without `sizes`, leading to huge, unoptimized downloads (e.g. 1920px image for a 300px card slot).
+**Action:** Always add appropriate `sizes` attributes (e.g. `sizes="(max-width: 768px) 100vw, 33vw"`) to `<Image fill />` when they are used within responsive grids to allow Next.js to serve appropriately scaled webp/avif versions.
