@@ -1,0 +1,3 @@
+## 2024-07-20 - Hoist Static Data Computations in React Components
+**Learning:** This codebase uses static constant arrays (like `PlaceHolderImages` or `FLEET`) extensively in components like `Gallery` and `FleetShowcase`. Performing `.find` or `.filter` on these constant arrays inside the component function causes O(n) recalculations on every single render cycle, creating a performance bottleneck.
+**Action:** Always hoist computations that rely entirely on static, constant data outside of the React component's render cycle to prevent unnecessary re-evaluations.
