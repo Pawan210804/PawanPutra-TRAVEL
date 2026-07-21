@@ -54,7 +54,15 @@ export async function submitBookingInquiry(formData: {
     phone: '[REDACTED]',
     email: '[REDACTED]',
   });
-  console.log('Trip:', validatedData.data.tripDetails);
+
+  // Redacting location PII
+  const sanitizedTripDetails = {
+    ...validatedData.data.tripDetails,
+    pickup: '[REDACTED]',
+    drop: '[REDACTED]',
+  };
+
+  console.log('Trip:', sanitizedTripDetails);
   console.log('---------------------------');
 
   /**
