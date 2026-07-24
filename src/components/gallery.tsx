@@ -13,12 +13,14 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 
-export function Gallery() {
-  const ownerImage = PlaceHolderImages.find(img => img.id === "owner-photo");
-  const galleryImages = PlaceHolderImages.filter(img => 
-    img.id.startsWith("gallery-") || ["sedan", "suv", "luxury"].includes(img.id)
-  );
+// ⚡ Bolt Performance Optimization: Hoisted static image filtering out of the render
+// cycle to prevent O(n) array recalculations on every render.
+const ownerImage = PlaceHolderImages.find(img => img.id === "owner-photo");
+const galleryImages = PlaceHolderImages.filter(img =>
+  img.id.startsWith("gallery-") || ["sedan", "suv", "luxury"].includes(img.id)
+);
 
+export function Gallery() {
   return (
     <section id="gallery" className="py-24 px-6 bg-background relative overflow-hidden">
       <div className="max-w-7xl mx-auto space-y-16">

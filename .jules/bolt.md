@@ -1,0 +1,3 @@
+## 2024-06-25 - Prevent O(n) array recalculations in render cycle
+**Learning:** In the `src/components/gallery.tsx` component, the `PlaceHolderImages.find` and `PlaceHolderImages.filter` methods were executed directly inside the React render function `Gallery()`. Because these operations were working on static arrays and were not dependent on component state or props, they were unnecessarily recalculating the array on every render, wasting cycles.
+**Action:** When a static calculation like finding or filtering on constant arrays doesn't depend on component props or state, it should be hoisted outside the render cycle or wrapped in `useMemo` to improve rendering performance.
