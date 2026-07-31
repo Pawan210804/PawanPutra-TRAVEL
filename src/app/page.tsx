@@ -10,9 +10,10 @@ import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Toaster } from "@/components/ui/toaster";
 
-export default function Home() {
-  const heroImage = PlaceHolderImages.find(img => img.id === "hero-bg");
+// ⚡ Bolt: Hoisted static lookup to prevent O(n) recalculation on every render
+const heroImage = PlaceHolderImages.find(img => img.id === "hero-bg");
 
+export default function Home() {
   return (
     <main className="min-h-screen relative">
       <Navbar />
@@ -21,14 +22,18 @@ export default function Home() {
       <section id="home" className="relative h-[90vh] flex items-center justify-center pt-20 overflow-hidden">
         <div className="absolute inset-0 z-0">
           {heroImage?.imageUrl && (
-            <Image 
-              src={heroImage.imageUrl} 
-              alt="City night" 
-              fill 
-              className="object-cover opacity-30 scale-105"
-              priority
-              data-ai-hint="city night background"
-            />
+            <>
+              {/* ⚡ Bolt: Added sizes attribute to prevent downloading unoptimized full-viewport images */}
+              <Image
+                src={heroImage.imageUrl}
+                alt="City night"
+                fill
+                sizes="100vw"
+                className="object-cover opacity-30 scale-105"
+                priority
+                data-ai-hint="city night background"
+              />
+            </>
           )}
           <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
         </div>
