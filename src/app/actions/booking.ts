@@ -54,7 +54,11 @@ export async function submitBookingInquiry(formData: {
     phone: '[REDACTED]',
     email: '[REDACTED]',
   });
-  console.log('Trip:', validatedData.data.tripDetails);
+  console.log('Trip:', {
+    ...validatedData.data.tripDetails,
+    pickup: '[REDACTED]',
+    drop: '[REDACTED]',
+  });
   console.log('---------------------------');
 
   /**
