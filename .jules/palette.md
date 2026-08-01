@@ -1,0 +1,3 @@
+## 2025-01-20 - Ensure Radix UI Label Association
+**Learning:** In this codebase, Radix UI `<Label>` components require explicitly passing the `htmlFor` attribute mapped to the target input's `id`. Without this, programmatic association for screen readers is broken.
+**Action:** Always verify that `<Label>` components include an `htmlFor` attribute that matches the `id` of the corresponding `<Input>` or `<Textarea>` component to maintain accessibility.
