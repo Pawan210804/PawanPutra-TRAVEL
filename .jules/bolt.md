@@ -1,0 +1,3 @@
+## 2024-08-02 - Next.js React Performance & Image Optimizations
+**Learning:** O(n) array operations (like `.find` or `.filter`) inside a React component render function cause unnecessary recalculations on every re-render. Additionally, using `<Image fill />` without a `sizes` attribute causes Next.js to download unoptimized, full-viewport size images for all screen widths.
+**Action:** Always hoist static data array operations out of the component render cycle if the data is constant. Always include a `sizes` prop when using `<Image fill />` in responsive layouts to prevent oversized image downloads.
