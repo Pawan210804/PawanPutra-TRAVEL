@@ -4,7 +4,7 @@
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Badge } from "@/components/ui/badge";
-import { Camera, User, Car } from "lucide-react";
+import { Camera, User, Car, Award } from "lucide-react";
 import {
   Carousel,
   CarouselContent,
@@ -13,12 +13,21 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 
-export function Gallery() {
-  const ownerImage = PlaceHolderImages.find(img => img.id === "owner-photo");
-  const galleryImages = PlaceHolderImages.filter(img => 
-    img.id.startsWith("gallery-") || ["sedan", "suv", "luxury"].includes(img.id)
-  );
+// ⚡ Bolt Optimization: Hoisted static filtering and lookups outside of render cycle
+// Impact: Prevents O(n) lookups and redundant array allocations on every component render
+const ownerImage = PlaceHolderImages.find(img => img.id === "owner-photo");
+const galleryImages = PlaceHolderImages.filter(img =>
+  img.id.startsWith("gallery-") || ["sedan", "suv", "luxury"].includes(img.id)
+);
 
+const STATS = [
+  { label: "Fleet Size", value: "25+", icon: Car },
+  { label: "Total KMs", value: "1.2M+", icon: Camera },
+  { label: "Happy Clients", value: "5000+", icon: User },
+  { label: "Years Exp", value: "10+", icon: Award }
+];
+
+export function Gallery() {
   return (
     <section id="gallery" className="py-24 px-6 bg-background relative overflow-hidden">
       <div className="max-w-7xl mx-auto space-y-16">
@@ -37,6 +46,7 @@ export function Gallery() {
                   src={ownerImage.imageUrl} 
                   alt="Owner of Aaradhya Cabs" 
                   fill 
+                  sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                   data-ai-hint="professional man portrait"
                 />
@@ -67,6 +77,7 @@ export function Gallery() {
                           src={img.imageUrl} 
                           alt={img.description} 
                           fill 
+                          sizes="(max-width: 1024px) 100vw, 60vw"
                           className="object-cover transition-transform duration-500 group-hover/img:scale-110"
                           data-ai-hint={img.imageHint}
                         />
@@ -93,12 +104,7 @@ export function Gallery() {
 
         {/* Feature Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-12">
-          {[
-            { label: "Fleet Size", value: "25+", icon: Car },
-            { label: "Total KMs", value: "1.2M+", icon: Camera },
-            { label: "Happy Clients", value: "5000+", icon: User },
-            { label: "Years Exp", value: "10+", icon: Badge }
-          ].map((stat, idx) => (
+          {STATS.map((stat, idx) => (
             <div key={idx} className="glass-card p-6 text-center space-y-2">
               <div className="text-primary mx-auto w-fit">
                 {stat.icon && <stat.icon size={20} />}
