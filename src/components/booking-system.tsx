@@ -207,18 +207,18 @@ export function BookingSystem() {
                 <CardContent className="p-8">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <Label className="text-xs font-bold uppercase tracking-wider text-primary">Pickup Location</Label>
+                      <Label htmlFor="booking-pickup" className="text-xs font-bold uppercase tracking-wider text-primary">Pickup Location</Label>
                       <div className="relative">
                         <MapPin className="absolute left-3 top-3 text-muted-foreground" size={18} />
-                        <Input placeholder="Enter pickup city/point" className="pl-10 h-12 glass border-white/10" value={pickup} onChange={(e) => { setPickup(e.target.value); setIsEstimated(false); }} />
+                        <Input id="booking-pickup" placeholder="Enter pickup city/point" className="pl-10 h-12 glass border-white/10" value={pickup} onChange={(e) => { setPickup(e.target.value); setIsEstimated(false); }} />
                       </div>
                     </div>
 
                     <div className="space-y-2">
-                      <Label className="text-xs font-bold uppercase tracking-wider text-primary">Drop Location</Label>
+                      <Label htmlFor="booking-drop" className="text-xs font-bold uppercase tracking-wider text-primary">Drop Location</Label>
                       <div className="relative">
                         <MapPin className="absolute left-3 top-3 text-muted-foreground" size={18} />
-                        <Input placeholder="Enter destination" className="pl-10 h-12 glass border-white/10" value={drop} onChange={(e) => { setDrop(e.target.value); setIsEstimated(false); }} />
+                        <Input id="booking-drop" placeholder="Enter destination" className="pl-10 h-12 glass border-white/10" value={drop} onChange={(e) => { setDrop(e.target.value); setIsEstimated(false); }} />
                       </div>
                     </div>
 
@@ -238,10 +238,10 @@ export function BookingSystem() {
                     </div>
 
                     <div className="space-y-2">
-                      <Label className="text-xs font-bold uppercase tracking-wider text-primary">Pickup Time</Label>
+                      <Label htmlFor="booking-time" className="text-xs font-bold uppercase tracking-wider text-primary">Pickup Time</Label>
                       <div className="relative">
                         <Clock className="absolute left-3 top-3 text-muted-foreground" size={18} />
-                        <Input type="time" className="pl-10 h-12 glass border-white/10" value={time} onChange={(e) => setTime(e.target.value)} />
+                        <Input id="booking-time" type="time" className="pl-10 h-12 glass border-white/10" value={time} onChange={(e) => setTime(e.target.value)} />
                       </div>
                     </div>
 
@@ -283,26 +283,26 @@ export function BookingSystem() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <Label className="text-xs font-bold uppercase tracking-wider text-primary">Full Name</Label>
+                    <Label htmlFor="booking-name" className="text-xs font-bold uppercase tracking-wider text-primary">Full Name</Label>
                     <div className="relative">
                       <User className="absolute left-3 top-3 text-muted-foreground" size={18} />
-                      <Input placeholder="John Doe" className="pl-10 h-12 glass border-white/10" value={customerName} onChange={(e) => setCustomerName(e.target.value)} />
+                      <Input id="booking-name" placeholder="John Doe" className="pl-10 h-12 glass border-white/10" value={customerName} onChange={(e) => setCustomerName(e.target.value)} />
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <Label className="text-xs font-bold uppercase tracking-wider text-primary">Phone Number</Label>
+                    <Label htmlFor="booking-phone" className="text-xs font-bold uppercase tracking-wider text-primary">Phone Number</Label>
                     <div className="relative">
                       <Phone className="absolute left-3 top-3 text-muted-foreground" size={18} />
-                      <Input placeholder="+91 96504 73759" className="pl-10 h-12 glass border-white/10" value={customerPhone} onChange={(e) => setCustomerPhone(e.target.value)} />
+                      <Input id="booking-phone" placeholder="+91 96504 73759" className="pl-10 h-12 glass border-white/10" value={customerPhone} onChange={(e) => setCustomerPhone(e.target.value)} />
                     </div>
                   </div>
 
                   <div className="md:col-span-2 space-y-2">
-                    <Label className="text-xs font-bold uppercase tracking-wider text-primary">Email Address</Label>
+                    <Label htmlFor="booking-email" className="text-xs font-bold uppercase tracking-wider text-primary">Email Address</Label>
                     <div className="relative">
                       <Mail className="absolute left-3 top-3 text-muted-foreground" size={18} />
-                      <Input type="email" placeholder="john@example.com" className="pl-10 h-12 glass border-white/10" value={customerEmail} onChange={(e) => setCustomerEmail(e.target.value)} />
+                      <Input id="booking-email" type="email" placeholder="john@example.com" className="pl-10 h-12 glass border-white/10" value={customerEmail} onChange={(e) => setCustomerEmail(e.target.value)} />
                     </div>
                   </div>
                 </div>
