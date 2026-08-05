@@ -10,9 +10,11 @@ import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Toaster } from "@/components/ui/toaster";
 
-export default function Home() {
-  const heroImage = PlaceHolderImages.find(img => img.id === "hero-bg");
+// ⚡ Bolt Optimization: Hoisted static lookup outside of the render cycle
+// Impact: Prevents O(n) array traversal on every re-render of the Home component
+const heroImage = PlaceHolderImages.find(img => img.id === "hero-bg");
 
+export default function Home() {
   return (
     <main className="min-h-screen relative">
       <Navbar />
@@ -25,6 +27,7 @@ export default function Home() {
               src={heroImage.imageUrl} 
               alt="City night" 
               fill 
+              sizes="100vw"
               className="object-cover opacity-30 scale-105"
               priority
               data-ai-hint="city night background"

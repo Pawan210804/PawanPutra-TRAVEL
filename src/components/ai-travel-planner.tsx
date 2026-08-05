@@ -10,6 +10,14 @@ import { suggestDestinationPois, SuggestDestinationPoisOutput } from "@/ai/flows
 import { generateTravelTips, GenerateTravelTipsOutput } from "@/ai/flows/generate-travel-tips";
 import { Badge } from "@/components/ui/badge";
 
+// ⚡ Bolt Optimization: Hoisted static array outside of the render cycle
+// Impact: Prevents recreation of the cities array on every re-render of AITravelPlanner
+const SUGGESTED_CITIES = [
+  { title: "Jaipur", desc: "Experience the Pink City's royal forts and vibrant markets." },
+  { title: "Shimla", desc: "Escape to the foothills of the Himalayas for a refreshing trip." },
+  { title: "Agra", desc: "Visit the iconic Taj Mahal and explore Mughal architecture." }
+];
+
 export function AITravelPlanner() {
   const [destination, setDestination] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -133,11 +141,7 @@ export function AITravelPlanner() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              { title: "Jaipur", desc: "Experience the Pink City's royal forts and vibrant markets." },
-              { title: "Shimla", desc: "Escape to the foothills of the Himalayas for a refreshing trip." },
-              { title: "Agra", desc: "Visit the iconic Taj Mahal and explore Mughal architecture." }
-            ].map((city, idx) => (
+            {SUGGESTED_CITIES.map((city, idx) => (
               <div 
                 key={idx} 
                 className="glass-card p-8 group cursor-pointer"
