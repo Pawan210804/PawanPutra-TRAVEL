@@ -24,7 +24,8 @@ export default function Home() {
             <Image 
               src={heroImage.imageUrl} 
               alt="City night" 
-              fill 
+              fill
+              sizes="100vw"
               className="object-cover opacity-30 scale-105"
               priority
               data-ai-hint="city night background"
