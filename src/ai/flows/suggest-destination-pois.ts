@@ -11,7 +11,10 @@ import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 
 const SuggestDestinationPoisInputSchema = z.object({
-  destination: z.string().describe('The destination for which to suggest points of interest.'),
+  destination: z
+    .string()
+    .max(100) // Security: Prevent DoS via large inputs
+    .describe('The destination for which to suggest points of interest.'),
   tripType: z
     .enum(['one-way', 'round-trip', 'local', 'airport-transfer'])
     .describe('The type of trip selected by the user.'),
