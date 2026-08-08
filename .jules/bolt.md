@@ -1,0 +1,4 @@
+
+## 2024-05-18 - Optimized Next.js Images and React Re-renders
+**Learning:** In Next.js, using the `<Image fill />` component without a `sizes` attribute causes the browser to download full-viewport (`100vw`) images, which hurts LCP (Largest Contentful Paint) and bandwidth, especially for images constrained by grid layouts (like vehicle cards or gallery items). Additionally, static array operations (like `.find` or `.filter`) inside a React functional component cause unnecessary O(n) recalculations on every re-render.
+**Action:** Always provide an appropriate `sizes` attribute (e.g., `sizes="(max-width: 1024px) 100vw, 50vw"`) for Next.js `<Image fill />` components within responsive layouts. Hoist static data computations outside of the component render cycle to prevent O(n) overhead on every render.
