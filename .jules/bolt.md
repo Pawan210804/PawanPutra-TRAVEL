@@ -1,0 +1,3 @@
+## 2024-05-24 - Missing `sizes` Prop on Next.js `<Image fill />`
+**Learning:** Found a widespread anti-pattern in this codebase where Next.js `<Image fill />` components within responsive layouts were omitting the `sizes` attribute. This forces browsers to download unoptimized, full-viewport width images regardless of the actual rendered size, severely impacting performance and increasing bandwidth usage.
+**Action:** When using Next.js `<Image fill />` components within responsive layouts, always provide an appropriate `sizes` attribute (e.g., `sizes="(max-width: 768px) 100vw, 33vw"`) to ensure proper image scaling and prevent downloading unoptimized, full-viewport images.
