@@ -2,7 +2,7 @@
 "use client";
 
 import { useState } from "react";
-import { Send, PhoneCall, Mail, MessageSquare } from "lucide-react";
+import { Send, PhoneCall, Mail, MessageSquare, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -71,25 +71,26 @@ export function InquiryForm() {
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <Label>Your Name</Label>
-                  <Input placeholder="John Doe" className="h-12 glass" required />
+                  <Label htmlFor="name">Your Name</Label>
+                  <Input id="name" placeholder="John Doe" className="h-12 glass" required />
                 </div>
                 <div className="space-y-2">
-                  <Label>Phone Number</Label>
-                  <Input placeholder="+91 96504 73759" className="h-12 glass" required />
+                  <Label htmlFor="phone">Phone Number</Label>
+                  <Input id="phone" placeholder="+91 96504 73759" className="h-12 glass" required />
                 </div>
               </div>
               <div className="space-y-2">
-                <Label>Email Address</Label>
-                <Input type="email" placeholder="john@example.com" className="h-12 glass" required />
+                <Label htmlFor="email">Email Address</Label>
+                <Input id="email" type="email" placeholder="john@example.com" className="h-12 glass" required />
               </div>
               <div className="space-y-2">
-                <Label>Your Inquiry / Message</Label>
-                <Textarea placeholder="Tell us about your trip plan..." className="min-h-[120px] glass" required />
+                <Label htmlFor="message">Your Inquiry / Message</Label>
+                <Textarea id="message" placeholder="Tell us about your trip plan..." className="min-h-[120px] glass" required />
               </div>
-              <Button type="submit" className="w-full h-14 text-lg font-bold rounded-full transition-all group" disabled={loading}>
+              <Button type="submit" className="w-full h-14 text-lg font-bold rounded-full transition-all group gap-2" disabled={loading}>
+                {loading ? <Loader2 className="animate-spin" size={18} /> : null}
                 {loading ? "Sending..." : "Send Inquiry"}
-                <Send size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
+                {!loading && <Send size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />}
               </Button>
             </form>
           </CardContent>
