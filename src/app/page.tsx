@@ -10,9 +10,10 @@ import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Toaster } from "@/components/ui/toaster";
 
-export default function Home() {
-  const heroImage = PlaceHolderImages.find(img => img.id === "hero-bg");
+// ⚡ Bolt: Hoisted static image calculation outside the component to prevent O(n) lookup on every render
+const heroImage = PlaceHolderImages.find(img => img.id === "hero-bg");
 
+export default function Home() {
   return (
     <main className="min-h-screen relative">
       <Navbar />
