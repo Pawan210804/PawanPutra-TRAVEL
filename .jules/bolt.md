@@ -1,0 +1,3 @@
+## 2024-05-18 - Next.js Image sizes in responsive grid layouts
+**Learning:** When using `<Image fill />` inside responsive CSS grids (like vehicle cards or the showcase gallery), omitting the `sizes` attribute causes Next.js to assume the image takes up the entire viewport (100vw). This leads to unoptimized, massive image payloads being delivered to desktop users, significantly harming LCP.
+**Action:** Always provide explicit, accurate `sizes` attributes mapping out the CSS layout breakpoints (e.g., `sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"`) for any `<Image fill />` components within a grid or variable-width container.
