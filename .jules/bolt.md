@@ -1,0 +1,3 @@
+## 2026-08-24 - Optimizing Next.js Images and React Component Computations
+**Learning:** Next.js `<Image fill />` components without a `sizes` attribute will default to downloading full-viewport (100vw) images regardless of their layout container, significantly increasing bandwidth overhead. Static array computations (like `.find` and `.filter`) inside a React component trigger O(n) recalculations on every render unless hoisted.
+**Action:** Always provide appropriate `sizes` attributes (e.g., `(max-width: 768px) 100vw, 33vw`) for responsive Next.js images. Hoist constant data lookups outside of React render cycles to prevent unnecessary recalculations.
