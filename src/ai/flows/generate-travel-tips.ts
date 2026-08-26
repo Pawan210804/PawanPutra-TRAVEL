@@ -11,7 +11,7 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const GenerateTravelTipsInputSchema = z.object({
-  destination: z.string().describe('The travel destination selected by the user.'),
+  destination: z.string().max(100).describe('The travel destination selected by the user.'),
   tripType: z
     .string()
     .describe(
