@@ -25,13 +25,17 @@ export function VehicleCard({ id, name, type, seats, luggage, pricePerKm, imageU
     <Card className={`glass-card overflow-hidden transition-all duration-300 ${selected ? 'ring-2 ring-primary border-primary/50 scale-[1.02]' : ''}`}>
       <div className="relative h-48 w-full">
         {imageUrl ? (
-          <Image 
-            src={imageUrl} 
-            alt={name} 
-            fill 
-            className="object-cover"
-            data-ai-hint={imageHint}
-          />
+          <>
+            {/* BOLT OPTIMIZATION: Added sizes prop based on grid layout to prevent unoptimized full-viewport downloads */}
+            <Image
+              src={imageUrl}
+              alt={name}
+              fill
+              sizes="(max-width: 768px) 100vw, 33vw"
+              className="object-cover"
+              data-ai-hint={imageHint}
+            />
+          </>
         ) : (
           <div className="w-full h-full bg-muted flex items-center justify-center">
             <Car className="text-muted-foreground opacity-20" size={48} />
