@@ -1,0 +1,3 @@
+## 2024-10-24 - Next.js Image Optimization & Static Data Hoisting
+**Learning:** Next.js `<Image fill />` components without a `sizes` attribute default to downloading unoptimized, full-viewport images, leading to excessive bandwidth usage and slow rendering. Additionally, constant arrays subjected to O(n) `.find` or `.filter` computations within a React component cause redundant recalculations on every render.
+**Action:** When using Next.js `<Image fill />` within responsive layouts, always provide an appropriate `sizes` attribute (e.g., `sizes="(max-width: 768px) 100vw, 33vw"`). Furthermore, ensure static data computations (like `.find` or `.filter` on constant arrays) are hoisted outside of the component render cycle to prevent unnecessary recalculations.
