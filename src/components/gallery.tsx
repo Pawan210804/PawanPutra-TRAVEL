@@ -13,12 +13,15 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 
-export function Gallery() {
-  const ownerImage = PlaceHolderImages.find(img => img.id === "owner-photo");
-  const galleryImages = PlaceHolderImages.filter(img => 
-    img.id.startsWith("gallery-") || ["sedan", "suv", "luxury"].includes(img.id)
-  );
+// ⚡ Bolt Performance Optimization:
+// Hoist static array computations outside the component render cycle
+// to prevent unnecessary O(n) recalculations on every re-render.
+const ownerImage = PlaceHolderImages.find(img => img.id === "owner-photo");
+const galleryImages = PlaceHolderImages.filter(img =>
+  img.id.startsWith("gallery-") || ["sedan", "suv", "luxury"].includes(img.id)
+);
 
+export function Gallery() {
   return (
     <section id="gallery" className="py-24 px-6 bg-background relative overflow-hidden">
       <div className="max-w-7xl mx-auto space-y-16">
@@ -37,6 +40,7 @@ export function Gallery() {
                   src={ownerImage.imageUrl} 
                   alt="Owner of Aaradhya Cabs" 
                   fill 
+                  sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                   data-ai-hint="professional man portrait"
                 />
@@ -67,6 +71,7 @@ export function Gallery() {
                           src={img.imageUrl} 
                           alt={img.description} 
                           fill 
+                          sizes="(max-width: 1024px) 100vw, 60vw"
                           className="object-cover transition-transform duration-500 group-hover/img:scale-110"
                           data-ai-hint={img.imageHint}
                         />
