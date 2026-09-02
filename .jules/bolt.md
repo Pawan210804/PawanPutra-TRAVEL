@@ -1,0 +1,3 @@
+## 2024-05-25 - [Next.js Image Sizes Optimization]
+**Learning:** When using Next.js `<Image fill />` components within responsive layouts, failing to provide an appropriate `sizes` attribute causes the browser to download unoptimized, full-viewport images, significantly increasing page load times and bandwidth consumption. This is particularly impactful for images used within CSS grids (e.g., `grid-cols-1 md:grid-cols-3`).
+**Action:** Always include a responsive `sizes` attribute (e.g., `sizes="(max-width: 768px) 100vw, 33vw"`) when using `fill` with Next.js images to ensure the browser fetches the correctly sized image based on the component's actual rendered width.
