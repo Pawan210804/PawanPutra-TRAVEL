@@ -2,3 +2,8 @@
 **Vulnerability:** Server action `submitBookingInquiry` logged full, unmasked PII (Personally Identifiable Information) including names, emails, and phone numbers directly to standard logs.
 **Learning:** Next.js Server actions frequently pass user form data which may contain sensitive details. Console logging `formData` or input objects without redaction silently creates severe data leaks in production monitoring tools.
 **Prevention:** Always parse, validate (using zod or similar), and sanitize/redact inputs containing PII *before* logging them on the server side. Only log the data necessary for debugging (e.g. trip details), and explicitly replace sensitive fields with `[REDACTED]`.
+
+## 2025-02-18 - Redact Free-Text Location Data in Logs
+**Vulnerability:** Server action `submitBookingInquiry` logged unmasked free-text location data (`pickup` and `drop` fields) in `tripDetails` to standard logs.
+**Learning:** Free-text location data like pickup and drop-off addresses are considered PII in this business context, and should be explicitly redacted along with customer details to prevent sensitive data exposure.
+**Prevention:** Ensure that all fields containing free-text location data are explicitly replaced with `[REDACTED]` before server-side logging.
