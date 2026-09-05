@@ -1,0 +1,3 @@
+## 2026-09-05 - Next.js Image Sizes Optimization
+**Learning:** When using Next.js `<Image fill />` components within responsive layouts, failing to provide a `sizes` attribute causes the browser to download the image assuming it spans the full viewport width (100vw). This leads to unoptimized, oversized image downloads, hurting performance metrics like LCP.
+**Action:** Always calculate and provide an appropriate `sizes` attribute for `<Image fill />` components based on the CSS layout (e.g. `sizes="(max-width: 768px) 100vw, 33vw"`) to ensure proper image scaling and prevent downloading unoptimized images.
