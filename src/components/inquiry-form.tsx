@@ -2,7 +2,7 @@
 "use client";
 
 import { useState } from "react";
-import { Send, PhoneCall, Mail, MessageSquare } from "lucide-react";
+import { Send, PhoneCall, Mail, MessageSquare, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -71,25 +71,26 @@ export function InquiryForm() {
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <Label>Your Name</Label>
-                  <Input placeholder="John Doe" className="h-12 glass" required />
+                  <Label htmlFor="inquiry-name">Your Name</Label>
+                  <Input id="inquiry-name" placeholder="John Doe" className="h-12 glass" required />
                 </div>
                 <div className="space-y-2">
-                  <Label>Phone Number</Label>
-                  <Input placeholder="+91 96504 73759" className="h-12 glass" required />
+                  <Label htmlFor="inquiry-phone">Phone Number</Label>
+                  <Input id="inquiry-phone" placeholder="+91 96504 73759" className="h-12 glass" required />
                 </div>
               </div>
               <div className="space-y-2">
-                <Label>Email Address</Label>
-                <Input type="email" placeholder="john@example.com" className="h-12 glass" required />
+                <Label htmlFor="inquiry-email">Email Address</Label>
+                <Input id="inquiry-email" type="email" placeholder="john@example.com" className="h-12 glass" required />
               </div>
               <div className="space-y-2">
-                <Label>Your Inquiry / Message</Label>
-                <Textarea placeholder="Tell us about your trip plan..." className="min-h-[120px] glass" required />
+                <Label htmlFor="inquiry-message">Your Inquiry / Message</Label>
+                <Textarea id="inquiry-message" placeholder="Tell us about your trip plan..." className="min-h-[120px] glass" required />
               </div>
               <Button type="submit" className="w-full h-14 text-lg font-bold rounded-full transition-all group" disabled={loading}>
+                {loading && <Loader2 className="mr-2 h-5 w-5 animate-spin" />}
                 {loading ? "Sending..." : "Send Inquiry"}
-                <Send size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
+                {!loading && <Send size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />}
               </Button>
             </form>
           </CardContent>

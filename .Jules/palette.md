@@ -1,0 +1,3 @@
+## 2025-02-23 - Form Accessibility & Interaction Feedback
+**Learning:** Found a recurring pattern in the application's components where form labels were missing `htmlFor` properties associated with input `id`s, reducing screen reader compatibility and click target areas. Also noted that submit buttons lacked explicit visual loading indicators (e.g., a spinner), relying only on text changes.
+**Action:** When adding or reviewing forms, always verify that `Label`s have `htmlFor` and inputs have corresponding `id`s. Additionally, ensure submit buttons utilize visual indicators like `Loader2` during loading states for clearer user feedback.
