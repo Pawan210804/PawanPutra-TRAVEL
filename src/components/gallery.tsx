@@ -37,6 +37,8 @@ export function Gallery() {
                   src={ownerImage.imageUrl} 
                   alt="Owner of Aaradhya Cabs" 
                   fill 
+                  // ⚡ Bolt: Optimized sizes to prevent 100vw default download, saving data
+                  sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                   data-ai-hint="professional man portrait"
                 />
@@ -67,6 +69,8 @@ export function Gallery() {
                           src={img.imageUrl} 
                           alt={img.description} 
                           fill 
+                          // ⚡ Bolt: Prevents massive background image downloads on large screens
+                          sizes="(max-width: 1024px) 100vw, 60vw"
                           className="object-cover transition-transform duration-500 group-hover/img:scale-110"
                           data-ai-hint={img.imageHint}
                         />

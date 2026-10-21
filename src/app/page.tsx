@@ -25,6 +25,8 @@ export default function Home() {
               src={heroImage.imageUrl} 
               alt="City night" 
               fill 
+              // ⚡ Bolt: Provide sizes property for optimized responsive image serving
+              sizes="100vw"
               className="object-cover opacity-30 scale-105"
               priority
               data-ai-hint="city night background"
