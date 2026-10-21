@@ -1,0 +1,3 @@
+## 2024-07-26 - Form Label Accessibility and Visual Feedback
+**Learning:** Found an accessibility issue pattern in forms where `<Label>` components were missing `htmlFor` associations with their `<Input>` fields, which is screen reader unfriendly. Also noticed a lack of visual feedback (spinner) during async form submissions in `inquiry-form.tsx`.
+**Action:** Always link `<Label>` to inputs using `htmlFor` and `id`. Utilize existing UI component icons (like `Loader2` from `lucide-react`) to provide immediate visual feedback during loading states for better UX.
